@@ -1,0 +1,51 @@
+# Old WordPress / legacy site URLs → new pages (301 = permanent, tells Google to update)
+# Each page is listed with and without a trailing slash.
+
+# Old "about Delek" section
+/delek                /about                301
+/delek/*              /about                301
+/about-us             /about                301
+/about-us/*           /about                301
+/faqs                 /about                301
+/faqs/                /about                301
+/background.html      /about                301
+/board.html           /team                 301
+
+# Departments / services
+/departments/tuberculosis-clinic     /find-care/tb-care    301
+/departments/tuberculosis-clinic/    /find-care/tb-care    301
+/departments/emergency-service       /contact              301
+/departments/emergency-service/      /contact              301
+/departments          /find-care/services   301
+/departments/*        /find-care/services   301
+/services.html        /find-care/services   301
+
+# Doctors & staff
+/doctors-search       /team                 301
+/doctors-search/      /team                 301
+/doctors              /team                 301
+/doctors/*            /team                 301
+/elements/*           /team                 301
+/medical_staffs12.html  /team               301
+
+# News & updates
+/delek-updates        /news                 301
+/delek-updates/       /news                 301
+/category/*           /news                 301
+/tag/*                /news                 301
+/author/*             /news                 301
+/delek-hospital-celebrates-50-years-of-delivering-quality-healthcare   /milestones  301
+/delek-hospital-celebrates-50-years-of-delivering-quality-healthcare/  /milestones  301
+
+# Support / donations
+/needs.htm            /support              301
+/donate               /support              301
+/donate/              /support              301
+
+# Leftover theme demo pages and WordPress admin
+/home-6-onepage       /                     301
+/home-6-onepage/      /                     301
+/index.html           /                     301
+/index.php            /                     301
+/wp-admin/*           /                     301
+/wp-login.php         /                     301

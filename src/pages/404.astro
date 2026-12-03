@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/editorial.css';
+
+const routes = [
+  { href: '/', label: 'Return to the homepage' },
+  { href: '/find-care', label: 'Find care and clinic schedules' },
+  { href: '/team', label: 'Meet our doctors and team' },
+  { href: '/contact', label: 'Contact & directions' },
+];
+---
+<BaseLayout title="Page not found — Delek Hospital" description="The page you were looking for could not be found." noindex>
+<div class="editorial-page notfound-page">
+  <header class="ed-intro ed-wrap">
+    <p class="ed-label">Error 404 · Page not found</p>
+    <div class="ed-intro-grid">
+      <h1>This page<br />can’t be found.</h1>
+      <p>The link may be out of date, or the page may have moved while we updated the site. The pages below are a good place to start.</p>
+    </div>
+  </header>
+
+  <section class="ed-wrap notfound-body" aria-labelledby="notfound-routes">
+    <div class="notfound-grid">
+      <div>
+        <p class="ed-label" id="notfound-routes">Where to next</p>
+        <nav class="notfound-links" aria-label="Helpful pages">
+          {routes.map(route => <a class="ed-link" href={route.href}>{route.label} <span aria-hidden="true">↗</span></a>)}
+        </nav>
+      </div>
+      <aside class="notfound-call">
+        <p class="ed-label">Need medical help?</p>
+        <p>Delek Hospital, Gangchen Kyishong, Dharamshala.</p>
+        <a class="ed-link" href="tel:+911892222053">Call +91 1892 222053 <span aria-hidden="true">↗</span></a>
+        <p class="notfound-note">In a medical emergency, call 112.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+</BaseLayout>
+<style>
+.notfound-body{padding-block:24px 96px}.notfound-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:start;border-top:1px solid var(--color-border);padding-top:40px}
+.notfound-links{display:flex;flex-direction:column}.notfound-links .ed-link{font-size:16px;color:var(--color-primary)}
+.notfound-call{background:var(--color-surface-alt);padding:32px}.notfound-call p:not(.ed-label){font-size:15px;line-height:1.7;color:var(--color-text-muted)}.notfound-call .ed-link{margin-block:12px 16px;font-weight:600}.notfound-note{font-size:13px!important}
+@media(max-width:767px){.notfound-body{padding-block:8px 64px}.notfound-grid{grid-template-columns:1fr;gap:40px;padding-top:32px}.notfound-call{padding:24px}}
+</style>

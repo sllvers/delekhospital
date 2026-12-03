@@ -4,9 +4,7 @@ import '../styles/editorial.css';
 import dawa from '../assets/1-Dawa-Phunkyi.jpg';
 import tashi from '../assets/2-Tashi-Dhondup.jpg';
 import tsering from '../assets/3-Tsering-Damdhul.jpg';
-import shenyen from '../assets/4-Tenzin-Shenyen.jpg';
 import tsetan from '../assets/5-Tsetan-Dorji.jpg';
-import sonam from '../assets/6-Sonam-Topgyal.jpg';
 import namdon from '../assets/9-Tenzin-Namdon.jpg';
 import jigme from '../assets/11-Jigme-Kalsang.jpg';
 import tsundue from '../assets/7-Tenzin-Tsundue.jpg';
@@ -33,7 +31,6 @@ const board = [
 ];
 
 const medicalOfficers: Person[] = [
-  { name: 'Dr. Sonam Topgyal', role: 'Senior Medical Officer', photo: sonam, bio: 'Committed to comprehensive patient diagnosis and treatment.' },
   { name: 'Dr. Tenzin Namdon', role: 'Senior Medical Officer', photo: namdon, detail: 'Joined Delek in 2017 · TCV Gopalpur / St. John’s Medical College' },
   { name: 'Dr. Jigme Kalsang', role: 'Senior Medical Officer', photo: jigme, bio: 'Specialized medical care and acute intervention.' },
 ];
@@ -41,7 +38,6 @@ const medicalOfficers: Person[] = [
 const administration: Person[] = [
   { name: 'Mr. Tashi Dhondup', role: 'Administration', photo: tashi },
   { name: 'Mr. Tsering Damdhul', role: 'Administration', photo: tsering },
-  { name: 'Mr. Tenzin Shenyen', role: 'Administration', photo: shenyen },
 ];
 
 const honoured: Person[] = [
@@ -65,7 +61,7 @@ const honoured: Person[] = [
   <ol class="board-list">{board.map(member => <li><span class="board-role">{member.role}</span><strong>{member.name}</strong><span>{member.title}</span></li>)}</ol>
 </div></section>
 
-{[{label:'Clinical care', title:'Medical officers', people:medicalOfficers},{label:'Keeping Delek moving', title:'Administration', people:administration}].map(group => <section class="ed-wrap team-block"><div class="group-heading"><p class="ed-label">{group.label}</p><h2>{group.title}</h2></div><div class="portrait-grid">{group.people.map(person => <article class="person">{person.photo ? <img src={person.photo.src} width={person.photo.width} height={person.photo.height} alt={`Portrait of ${person.name}`} loading="lazy" /> : <div class="portrait-initials" aria-hidden="true">{initials(person.name)}</div>}<h3>{person.name}</h3><p class="person-role">{person.role}</p>{person.detail && <p class="person-detail">{person.detail}</p>}{person.bio && <p class="person-bio">{person.bio}</p>}</article>)}</div></section>)}
+<section class="ed-wrap team-block" aria-label="Medical officers and administration"><div class="team-groups">{[{label:'Clinical care', title:'Medical officers', people:medicalOfficers},{label:'Keeping Delek moving', title:'Administration', people:administration}].filter(group => group.people.length).map(group => <div class="team-group" style={`--cols:${Math.min(group.people.length, 4)}`}><div class="group-heading"><p class="ed-label">{group.label}</p><h2>{group.title}</h2></div><div class="portrait-grid group-grid">{group.people.map(person => <article class="person">{person.photo ? <img src={person.photo.src} width={person.photo.width} height={person.photo.height} alt={`Portrait of ${person.name}`} loading="lazy" /> : <div class="portrait-initials" aria-hidden="true">{initials(person.name)}</div>}<h3>{person.name}</h3><p class="person-role">{person.role}</p>{person.detail && <p class="person-detail">{person.detail}</p>}{person.bio && <p class="person-bio">{person.bio}</p>}</article>)}</div></div>)}</div></section>
 
 <section class="honour-band" aria-labelledby="honour-title"><div class="ed-wrap">
   <div class="block-heading"><p class="ed-label">Those who helped shape Delek</p><div><h2 id="honour-title">With gratitude.</h2><p>Delek’s story has been shaped by generations of doctors, nurses, administrators and staff who dedicated years of their lives to caring for the community. We honour former members of the Delek family and the lasting contribution they made.</p></div></div>
@@ -83,4 +79,6 @@ const honoured: Person[] = [
 .honour-band{border-top:1px solid var(--color-border);padding-block:72px}.honour-band .person>img{filter:grayscale(1)}.history-link{margin-top:48px;max-width:420px}
 @media(max-width:1000px){.leaders{grid-template-columns:1fr}.board-list{grid-template-columns:1fr 1fr}.portrait-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:767px){.team-block,.board-band,.honour-band{padding-block:48px}.block-heading{grid-template-columns:1fr;gap:12px;margin-bottom:32px}.block-heading p:not(.ed-label){font-size:16px}.leader{grid-template-columns:110px 1fr;gap:20px;padding-top:24px}.leader h3{font-size:24px}.board-list{grid-template-columns:1fr}.portrait-grid{grid-template-columns:1fr 1fr;gap:32px 16px}.person h3{font-size:16px}.portrait-initials{font-size:40px}.group-heading{display:block}.group-heading .ed-label{margin-bottom:8px}}
+.team-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:72px 32px}.team-group{grid-column:span var(--cols);min-width:0}.group-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+@media(max-width:767px){.team-groups{grid-template-columns:1fr;row-gap:48px}.team-group{grid-column:auto}.group-grid{grid-template-columns:1fr 1fr}}
 </style>
