@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/editorial.css';
 import dawa from '../assets/1-Dawa-Phunkyi.jpg';
@@ -65,7 +66,7 @@ const honoured: Person[] = [
 
 <section class="honour-band" aria-labelledby="honour-title"><div class="ed-wrap">
   <div class="block-heading"><p class="ed-label">Those who helped shape Delek</p><div><h2 id="honour-title">With gratitude.</h2><p>Delek’s story has been shaped by generations of doctors, nurses, administrators and staff who dedicated years of their lives to caring for the community. We honour former members of the Delek family and the lasting contribution they made.</p></div></div>
-  <div class="portrait-grid">{honoured.map(person => <article class="person">{person.photo ? <img src={person.photo.src} width={person.photo.width} height={person.photo.height} alt={`Portrait of ${person.name}`} loading="lazy" /> : <div class="portrait-initials" aria-hidden="true">{initials(person.name)}</div>}<h3>{person.name}</h3><p class="person-role">{person.role}</p>{person.bio && <p class="person-bio">{person.bio}</p>}</article>)}</div>
+  <div class="portrait-grid">{honoured.map(person => <article class="person">{person.photo ? <Image src={person.photo} widths={[230,460,690]} sizes="(max-width: 767px) 50vw, (max-width: 1000px) 33vw, 290px" alt={`Portrait of ${person.name}`} loading="lazy" /> : <div class="portrait-initials" aria-hidden="true">{initials(person.name)}</div>}<h3>{person.name}</h3><p class="person-role">{person.role}</p>{person.bio && <p class="person-bio">{person.bio}</p>}</article>)}</div>
   <a class="ed-link history-link" href="/milestones">Read Delek’s history <span aria-hidden="true">↗</span></a>
 </div></section>
 </div>

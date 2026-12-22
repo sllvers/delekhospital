@@ -11,6 +11,8 @@ export default defineConfig({
   // Accept existing slashless links in dev. Directory output, sitemap and
   // canonicals retain trailing slashes; Cloudflare normalizes production URLs.
   trailingSlash: 'ignore',
+  // Inline the small stylesheets so pages can render without extra CSS requests.
+  build: { inlineStylesheets: 'always' },
   // Exclude admin and any generated page explicitly marked noindex.
   integrations: [sitemap({
     filter(page) {

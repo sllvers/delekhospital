@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import logo from '../assets/Delek-Logo-2023-1.png';
 import { navigation } from '../data/navigation';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -25,7 +26,7 @@ const descriptions: Record<string, string> = {
 <div class="urgent-bar"><p><strong>Need urgent care?</strong> Call <a href="tel:+911892222053">+91 1892 222053</a><span class="urgent-note"> · Emergency services stay open on official holidays</span></p></div>
 <header class="site-header">
   <nav aria-label="Main navigation" class="site-nav">
-    <a href="/" class="brand"><img src={logo.src} alt="Delek Hospital — home" width={logo.width} height={logo.height} /></a>
+    <a href="/" class="brand"><Image src={logo} alt="Delek Hospital — home" width={354} loading="eager" /></a>
     <div class="desktop-nav">
       {navigation.map(group => <details class="nav-group">
         <summary class:list={{'current-group': group.children.some(link => active(link.href))}}>{group.label}<svg class="menu-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>

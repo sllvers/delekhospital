@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/editorial.css';
 import archive from '../assets/archive-care.jpg';
@@ -74,7 +75,7 @@ const recognition = [
 <header class="ed-intro ed-wrap"><p class="ed-label">Our history / Since 1971</p><div class="ed-intro-grid"><h1>More than five<br />decades of care.</h1><p>What began as a small clinic has grown into a charitable hospital serving the Tibetan community and the wider population of Dharamshala.</p></div></header>
 
 <section class="origins ed-wrap" aria-labelledby="origins-title">
-  <figure class="archive"><img src={archive.src} width={archive.width} height={archive.height} alt="Archival black-and-white photograph of a child drinking from a cup beside a Red Cross supply box" /><figcaption>From the hospital’s collection · Date unknown</figcaption></figure>
+  <figure class="archive"><Image src={archive} widths={[400,646]} sizes="(max-width: 900px) 100vw, 605px" loading="eager" alt="Archival black-and-white photograph of a child drinking from a cup beside a Red Cross supply box" /><figcaption>From the hospital’s collection · Date unknown</figcaption></figure>
   <div class="ed-copy"><p class="ed-label">How it began</p><h2 id="origins-title">Care in a<br />familiar language.</h2>
     <p>Delek was founded in 1971 to meet an urgent need for modern medical care within the Tibetan refugee community, a place where patients would not have to worry about being understood.</p>
     <p>Under its first Administrator, Mrs. Kesang Yangkyi Takla, and with the encouragement of His Holiness, Delek grew from a four-room clinic into a 45-bed hospital with inpatient and outpatient care, a dedicated TB ward and clinic, and community health services. She brought Delek its first full-time doctor, Dr. Greg White, an Australian volunteer who later founded the Tibetan TB Programme.</p>
@@ -96,8 +97,8 @@ const recognition = [
 
 <div class="timeline ed-wrap">
 {decades.map(decade => <section class="decade" id={decade.id} aria-labelledby={`${decade.id}-title`}>
-  <header class="decade-head"><p class="decade-label">{decade.label}</p><h2 id={`${decade.id}-title`}>{decade.title}</h2>{decade.feature && <figure class="decade-feature"><img src={decade.feature.image.src} width={decade.feature.image.width} height={decade.feature.image.height} alt={decade.feature.alt} loading="lazy" /><figcaption>{decade.feature.caption}</figcaption></figure>}</header>
-  <ol class="entries">{decade.entries.map(entry => <li class="entry"><p class="entry-year">{entry.year}</p><div><h3>{entry.title}</h3><p>{entry.text}</p>{entry.photo && <figure><img src={entry.photo.image.src} width={entry.photo.image.width} height={entry.photo.image.height} alt={entry.photo.alt} loading="lazy" /><figcaption>{entry.photo.caption}</figcaption></figure>}</div></li>)}</ol>
+  <header class="decade-head"><p class="decade-label">{decade.label}</p><h2 id={`${decade.id}-title`}>{decade.title}</h2>{decade.feature && <figure class="decade-feature"><Image src={decade.feature.image} widths={[400,640,900]} sizes="(max-width: 900px) 100vw, 450px" alt={decade.feature.alt} loading="lazy" /><figcaption>{decade.feature.caption}</figcaption></figure>}</header>
+  <ol class="entries">{decade.entries.map(entry => <li class="entry"><p class="entry-year">{entry.year}</p><div><h3>{entry.title}</h3><p>{entry.text}</p>{entry.photo && <figure><Image src={entry.photo.image} widths={[400,640,960,1250]} sizes="(max-width: 900px) 100vw, 625px" alt={entry.photo.alt} loading="lazy" /><figcaption>{entry.photo.caption}</figcaption></figure>}</div></li>)}</ol>
 </section>)}
 </div>
 
